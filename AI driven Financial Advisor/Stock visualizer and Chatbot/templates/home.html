@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Advisor Website</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: serif;
+            background-color: #f7f7f8;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background-color: #f7f7f8;
+            color: #333 ;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .brand-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger .bar {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 3px 0;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background-color: #333;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                padding: 0;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 0;
+                padding: 10px;
+                border-bottom: 1px solid #ddd;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        section {
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+
+
+        .hero {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 88vh;
+            width: auto;
+            background-color: #ffffff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            color: #333;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: #666;
+        }
+
+        .dynamic-text {
+            font-size: 4.5rem; /* Bigger than h2 */
+            font-weight: 100  ;
+            font-family: serif;
+            margin: 20px 0; /* Adds space around the dynamic text */
+            color: #333; /* Text color */
+            text-align: center;
+            transition: opacity 1s ease-in-out; /* Smooth fading effect */
+            opacity: 1;
+        }
+
+        /* To handle the opacity fade */
+        .dynamic-text.fade-out {
+            opacity: 0; /* Fade out */
+        }
+
+        .login-form {
+            display: none; /* Hidden by default */
+            position: fixed; /* Positioned relative to the viewport */
+            top: 50%; /* Center vertically */
+            left: 50%; /* Center horizontally */
+            transform: translate(-50%, -50%); /* Translate to center */
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1001; /* Ensure it's above other content */
+            width: 300px; /* Set a fixed width */
+        }
+
+        .login-form h2 {
+            margin-bottom: 15px;
+            color: #333;
+            text-align: center; /* Center align */
+            font-size: 24px; /* Increase font size */
+        }
+
+        .login-form input {
+            width: 93%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .login-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 15px 0 10px 0;
+            border: none;
+            border-radius: 5px;
+            background-color: #333;
+            color: white;
+            font-size: 16px; /* Adjust font size */
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background-color: lightgrey; /* Change on hover */
+        }
+
+        .signup-option {
+            text-align: center; /* Center align */
+        }
+
+        .signup-option a {
+            color: #333;
+            text-decoration: none;
+        }
+
+
+        .cta-button {
+            padding: 10px 20px;
+            font-size: 1rem;
+            color: #fff;
+            background-color: #333;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: lightgrey;
+        }
+
+        .info-section {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px 20px;
+            background-color: #333;
+            /*background-color: #f7f7f8;*/
+            gap: 10px;
+            flex-wrap: nowrap; /* Prevent wrapping */
+        }
+
+        .info-left, .info-right {
+            padding: 20px;
+            box-sizing: border-box;
+            min-width: 300px; /* Prevent shrinking too much */
+        }
+
+        .info-left {
+            flex: 3 1 0; /* Left section takes 5 parts */
+        }
+
+
+        /* Add responsive behavior for smaller screens */
+        @media (max-width: 768px) {
+            .info-section {
+                flex-wrap: wrap; /* Allow wrapping on smaller screens */
+            }
+            
+            .info-left, .info-right {
+                flex: 1 1 100%; /* Make them stack on small screens */
+                padding: 10px;
+            }
+        }
+
+        .info-right {
+            flex: 2 1 0; /* Right section takes 4 parts */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            padding-left: 0px;
+        }
+
+        .info-right-image {
+            max-width: 100%; /* Ensure image fits within the container */
+            height: auto;
+            border-radius: 25px;
+        }
+
+        .sticky {
+            position: fixed;
+            top: -100px; /* Start with the navbar hidden above the viewport */
+            width: 98.5%;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            background-color: #f7f7f8;
+            transition: top 0.4s ease-out; /* Adjust the speed for the dropdown effect */
+        }
+        .sticky.show {
+            top: 0; /* Slide the navbar into view */
+        }
+
+        .slides {
+            position: relative;
+            width: 100%;
+            height: 200px; /* Adjust the height as needed */
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .slide {
+            position: absolute;
+            opacity: 0;
+            width: 93%;
+            transition: opacity 1s ease-in-out;
+            background: #ffffff;
+            border-radius: 25px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Adds a subtle shadow */
+            padding: 10px;
+            text-align: center;
+            }
+
+        .slide p {
+            margin: 10px 10px;
+            padding: 0 40px; /* Add padding to both left and right */
+            text-align: center; /* Ensure text is justified for a clean look */
+        }
+
+        .slide img {
+            max-width: 100%;
+            height: auto;
+            margin-top: 10px;
+            border-radius: 5px; /* Rounded corners for images */
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for images */
+        }
+
+        .question {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .answer {
+            font-size: 1rem;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .active-slide .question, .active-slide .answer {
+            animation: fadeIn 1s forwards;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+
+
+        .functionalities {
+            padding: 40px 20px;
+            text-align: center;
+            background-color: #f8f9fa; /* Change this to match your design */
+        }
+
+        .functionalities h1 {
+            font-size:3.0em;
+        }
+
+        .box-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px; /* Space between boxes */
+        }
+
+        .box {
+            background: white; /* Box background color */
+            border-radius: 10px;
+            padding: 20px;
+            width: 360px; /* Fixed width for boxes */
+            height: 300px; /* Fixed height for boxes */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Shadow effect */
+            display: flex;
+            flex-direction: column; /* Column layout for inner elements */
+            justify-content: space-between; /* Space out content */
+            position: relative; /* For icon placement */
+        }
+
+        .box h3 {
+            font-size: 1.7em;
+            margin-bottom: 10px;
+        }
+
+        .box p {
+            flex-grow: 1; /* Allow paragraph to take up remaining space */
+            margin: 0; /* Remove default margin */
+        }
+
+        .box-footer {
+            display: flex; /* Align button and icon in a row */
+            justify-content: space-between; /* Space between button and icon */
+            width: 100%; /* Full width of the box */
+        }
+
+        .box button {
+            background-color: #333; /* Button background color */
+            color: white; /* Button text color */
+            border: none;
+            border-radius: 5px;
+            padding: 10px 15px; /* Adjust padding to fit */
+            cursor: pointer;
+            width: 230px;
+            margin-right: 10px; /* Space between button and icon */
+            align-items: left;
+        }
+
+        .box-icon {
+            width: 40px; /* Fixed width for the icon */
+            height: 40px; /* Fixed height for the icon */
+            align-items: right;
+        }
+
+
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="brand">
+                <img src="logo3.png" alt="Brand Logo" class="brand-logo">
+                <span class="brand-name">Financial Advisor</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#help">Help</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+   
+   
+    <section class="hero">
+        <div class="hero-content">
+            <div id="changing-text" class="dynamic-text"></div>
+            <h2>The platform to get personalized investment plans according to your needs</h2>
+            <p>Tailored advice to help you achieve your financial goals, whether it's saving for retirement, building wealth, or planning for the future.</p>
+            <button class="cta-button" onclick="showLoginForm()">Get Now</button>
+        </div>
+    </section>    
+
+    <div class="login-form" id="loginForm">
+        <h2>Login</h2>
+        <button class="close-btn" onclick="closeLoginForm()">X</button>
+        <input type="text" placeholder="Username" required>
+        <input type="password" placeholder="Password" required>
+        <button class="login-btn">Login</button>
+        <div class="signup-option">
+            <p>Don't have an account? <a href="#">Create an account</a></p>
+        </div>
+    </div>
+
+    <section class="info-section">
+        <div class="info-left">
+            <div class="slides">
+                <div class="slide">
+                    <p class="question">Real-Time Stock Analysis</p>
+                    <p class="answer">Easily view detailed stock graphs by simply entering the stock name. Our platform provides real-time data, trends, and insights to help you make informed investment decisions, all at your fingertips.</p>
+                    <img src="path/to/your-image1.jpg" alt="Financial planning image" class="slide-image">
+                </div>
+                <div class="slide">
+                    <p class="question">Chat with Our AI-Powered Assistant</p>
+                    <p class="answer">Have questions or need assistance? Chat with our intelligent chatbot on the website. Get instant answers, personalized advice, and support whenever you need it, ensuring a seamless experience for all your financial queries.</p>
+                    <img src="path/to/your-image1.jpg" alt="Financial planning image" class="slide-image">
+                </div>
+                <div class="slide">
+                    <p class="question">Personalized Financial Growth Predictions</p>
+                    <p class="answer">Input your age and salary, and let us predict your financial growth trajectory. Our advanced algorithms provide tailored forecasts to help you plan your financial journey and reach your goals with confidence.</p>
+                    <img src="path/to/your-image1.jpg" alt="Financial planning image" class="slide-image">
+                </div>
+            </div>
+        </div>
+        <div class="info-right">
+            <img src="man_image.png" alt="man image" class="info-right-image">   
+        </div>
+    </section>
+
+
+
+
+    <section class="functionalities">
+        <h1>What's in for You?</h1>
+        <div class="box-container">
+
+            <div class="box">
+                <h3>Visualize Your Future Wealth</h3>
+                <p>Unleash the power of prediction! With our innovative tool, discover how your investments can shape your financial future based on your age and current salary. See the potential growth of your wealth over time, and make informed decisions that align with your life goals. <strong>#Empower your financial journey with foresight!</strong></p>
+                <div class="box-footer">
+                    <button onclick="window.location.href='your-recipe-link.html'">Start Predicting Your Future</button>
+                    <img src="logo3.png" alt="Decorative Icon" class="box-icon" >
+                </div>
+            </div>
+            <div class="box">
+                <h3>Stay Ahead with Live Stock Insights</h3>
+                <p>Dive into the dynamic world of finance! Access real-time stock graphs for any company at your fingertips. Monitor trends, fluctuations, and market movements instantly, ensuring you make timely and informed investment choices. <strong>#Knowledge is power; stay informed!</strong></p>
+                <div class="box-footer">
+                    <button onclick="window.location.href='your-recipe-link.html'">View Live Stock Graphs</button>
+                    <img src="logo3.png" alt="Decorative Icon" class="box-icon" >
+                </div>
+            </div>
+            <div class="box">
+                <h3>Your Financial Advisor, Anytime, Anywhere</h3>
+                <p>Have questions? Our AI-driven chatbot is here to help! Engage in personalized conversations to discuss your financial queries, receive tailored advice, and enhance your understanding of investment strategies. Your journey to financial literacy just got easier! <strong>#Chat smarter, invest better!</strong></p>
+                <div class="box-footer">
+                    <button onclick="window.location.href='your-recipe-link.html'">Start Chatting Now</button>
+                    <img src="logo3.png" alt="Decorative Icon" class="box-icon" >
+                </div>
+            </div>
+            <div class="box">
+                <h3>Unlock the Secrets of Smart Investing</h3>
+                <p>Elevate your financial acumen with our comprehensive learning platform. Explore various investment avenues, understand how money grows, and gain insights into the art of wealth-building. Knowledge is the first step to becoming a savvy investor! <strong>#Transform knowledge into wealth!</strong></p>
+                <div class="box-footer">
+                    <button onclick="window.location.href='your-recipe-link.html'">Begin Your Learning Journey</button>
+                    <img src="logo3.png" alt="Decorative Icon" class="box-icon" >
+                </div>
+            </div>
+            <div class="box">
+                <h3>Stay Informed with Financial News</h3>
+                <p>Be in the know! Access the latest updates on finance, companies, and market trends. Our curated news feed ensures you’re always informed about events that impact your investments and financial decisions. Stay ahead of the curve! <strong>#Knowledge is your greatest ally in finance!</strong></p>
+                <div class="box-footer">
+                    <button onclick="window.location.href='your-recipe-link.html'">Read Latest News</button>
+                    <img src="logo3.png" alt="Decorative Icon" class="box-icon" >
+                </div>
+            </div>
+
+        </div>
+    </section>
+    
+   
+   
+    <section id="home">
+        <h1>Welcome to Our Financial Advisory Services</h1>
+        <p>Our platform is designed to provide you with tailored investment strategies, taking into account your unique financial goals. We offer expert guidance on a range of services, from portfolio management to retirement planning, ensuring that your financial journey is as smooth as possible.</p>
+        <p>Whether you're a beginner looking to start investing or an experienced investor seeking advanced strategies, our advisors are here to help you make informed decisions every step of the way.</p>
+    </section>
+
+    <section id="about">
+        <h1>About Us</h1>
+        <p>We provide expert financial advice to help you secure your future.</p>
+    </section>
+
+    <section id="services">
+        <h1>Our Services</h1>
+        <p>From investment planning to retirement solutions, we have you covered.</p>
+    </section>
+
+    <section id="help">
+        <h1>Need Help?</h1>
+        <p>Reach out to us for any queries or assistance.</p>
+    </section>
+
+    <section id="contact">
+        <h1>Contact Us</h1>
+        <p>Email us at support@financialadvisor.com</p>
+    </section>
+
+    <script>
+
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.style.opacity = '0'; // Hide all slides
+                slide.classList.remove('active-slide'); // Remove the active class
+            });
+
+            slides[index].style.opacity = '1'; // Show the current slide
+            slides[index].classList.add('active-slide'); // Add active class for animation
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length; // Loop to the next slide
+            showSlide(currentSlide);
+        }
+        // Show the first slide
+        showSlide(currentSlide);
+        // Change slide every 5 seconds
+        setInterval(nextSlide, 5000);
+
+
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('show');
+        }
+
+        function showLoginForm() {
+            const loginForm = document.getElementById('loginForm');
+            loginForm.style.display = 'block'; // Show the login form
+        }
+
+        function closeLoginForm() {
+            const loginForm = document.getElementById('loginForm');
+            loginForm.style.display = 'none'; // Hide the login form
+        }
+
+
+        const phrases = [
+            "Welcome to AI Financial Advisor",
+            "Invest strategically & smartly",
+            "Turn your goals into plans today",
+            "Get personalized advices now"
+        ];
+
+        let currentIndex = 0; // Track the current phrase index
+        const changingTextElement = document.getElementById('changing-text');
+
+        // Function to update the text content with a fade effect
+        function updateText() {
+            // Fade out before changing text
+            changingTextElement.classList.add('fade-out');
+
+            setTimeout(() => {
+                // Update the text content
+                changingTextElement.textContent = phrases[currentIndex];
+                changingTextElement.classList.remove('fade-out'); // Fade back in
+
+                // Move to the next phrase, loop back to the start if necessary
+                currentIndex = (currentIndex + 1) % phrases.length;
+            }, 1000); // 1 second delay for the fade effect
+        }
+
+        // Set interval to change the text every 5 seconds
+        setInterval(updateText, 5000);
+        updateText();
+
+
+        window.onscroll = function() { smoothStickyNavbar() };
+
+        const navbar = document.querySelector('.navbar');
+        const heroSection = document.querySelector('.hero');
+
+        const stickyOffset = heroSection.offsetHeight;
+
+        function smoothStickyNavbar() {
+            if (window.pageYOffset > stickyOffset) {
+                navbar.classList.add("sticky");
+                navbar.style.top = '0';
+            } else {
+                navbar.style.top = '-100px'; // Adjust this value as needed to ensure smooth hiding
+                navbar.classList.remove("sticky");
+            }
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+
+    </script>
+    
+</body>
+</html>

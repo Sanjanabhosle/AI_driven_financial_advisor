@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Advisor Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+</head>
+<body class="light">
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="/">Chatbot</a></li>
+            <li><a href="/stock-visualizer">Stock Visualizer</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <!-- Wrap the toggle button in a div -->
+        <div id="toggle-conversation-wrapper">
+            <button id="toggle-conversation-list" aria-label="Toggle Conversation List">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <div id="sidebar">
+            <h2>Conversations</h2>
+            <input type="text" id="conversation-name" placeholder="New Conversation Name" style="width: 258px;" />
+            <button id="new-conversation">Create New</button>
+            <ul id="conversation-list"></ul>
+        </div>
+        
+        <div id="chat-container">
+            <h1>Financial Advisor Chatbot</h1>
+            <input type="text" id="query" placeholder="Ask your financial question..." />
+            <button id="submit">Ask</button>
+            <div id="response-container">
+                <div id="response"></div>
+            </div>
+        </div>
+    </div>
+    
+    <button id="toggle-theme" aria-label="Toggle Dark/Light Theme">
+        <i class="fas fa-moon"></i>
+    </button>
+    
+    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+</body>
+</html>

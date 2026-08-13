@@ -1,0 +1,76 @@
+/* Existing styles... */
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;  /* Internet Explorer 10+ */
+}
+
+body::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    padding-top: 60px; /* Adjust based on navbar height */
+    min-height: calc(100vh - 60px); /* Full height minus navbar */
+    width: 100%;
+}
+
+#stock-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 20px;
+    width: 100%;
+    overflow-y: auto;
+}
+
+#dash-container {
+    width: 80%;
+    max-width: 3000px;
+    height: 600px; /* Set a fixed height */
+    margin: 20px auto;
+    background-color: var(--card-background);
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    resize: both;
+}
+
+/* Ensure Dash app fits within the container */
+#dash-container > div {
+    width: 100%;
+    height: 100%;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    #dash-container {
+        width: 95%;
+        height: 70vh;
+    }
+}
+
+/* Resizable handle styles */
+#dash-container:hover {
+    cursor: nwse-resize;
+}
+
+#dash-container::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 10px;
+    height: 10px;
+    background: var(--primary-color);
+    cursor: nwse-resize;
+}
