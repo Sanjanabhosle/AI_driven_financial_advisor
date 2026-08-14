@@ -1,10 +1,12 @@
 # AI-Driven Financial Advisor for Personalized Investment Strategies
 
-An AI-driven financial advisory platform that provides personalized investment insights by combining Machine Learning, Natural Language Processing, financial data analysis, and real-time market data.
+An AI-driven financial advisory project developed as a final-year academic project to provide personalized investment insights using Machine Learning, Natural Language Processing, financial data analysis, and real-time market data.
 
-## 📌 Overview
+> **Note:** This repository contains my implementation and contributions to the team project. The complete project was developed collaboratively by a team of 3 members.
 
-The system analyzes user-specific financial information such as:
+## 📌 Project Overview
+
+The financial advisor analyzes user-specific information such as:
 
 - Financial goals
 - Risk tolerance
@@ -13,82 +15,123 @@ The system analyzes user-specific financial information such as:
 - Liquidity requirements
 - Tax preferences
 
-Based on these inputs, the platform provides suitable investment recommendations and additional financial insights.
+Based on these inputs, the system provides investment recommendations and financial insights.
 
-## 🚀 Key Features
+The complete project consists of multiple modules, including:
 
-- **Personalized Investment Recommendation**
-  - Uses a Decision Tree model to recommend suitable investment categories.
-  - Covers options such as Mutual Funds, SIPs, PPF, NPS, FD, RD, Gold, Equity, Bonds, and REITs.
+- Personalized investment recommendation
+- Stock analysis and forecasting
+- Financial news sentiment analysis
+- Gold analysis
+- Financial planning
+- AI chatbot
+- Interactive financial visualizations
 
-- **Stock Analysis & Forecasting**
-  - Uses financial market data obtained through APIs.
-  - Prophet is used for stock price forecasting and trend analysis.
+## 🧠 Machine Learning Components
 
-- **Financial News Sentiment Analysis**
-  - Uses a BERT-based NLP model to classify financial news as:
-    - Positive
-    - Neutral
-    - Negative
+### 1. Investment Recommendation System
 
-- **Gold Analysis**
-  - Provides visualization and analysis of gold price data.
+A Decision Tree classifier was developed to recommend suitable investment categories based on user preferences and risk-related inputs.
 
-- **Financial Planning**
-  - Provides investment insights based on user requirements and financial goals.
+The investment categories considered include:
 
-- **AI Chatbot**
-  - Gemini-powered chatbot for interacting with users and answering financial queries.
+- Mutual Funds
+- SIPs
+- PPF
+- NPS
+- Fixed Deposits
+- Recurring Deposits
+- Gold
+- Equity Stocks
+- Government Bonds
+- Corporate Bonds
+- REITs
 
-- **Interactive Visualizations**
-  - Uses Dash and Plotly to present financial data and trends.
+The recommendation dataset was created by researching investment options available in India and considering factors such as risk, liquidity, investment duration, tax benefits, and expected returns.
 
-## 🧠 Machine Learning Models
+### 2. Financial News Sentiment Analysis
 
-### Decision Tree
-Used for personalized investment recommendations based on user preferences and risk-related inputs.
+A BERT-based NLP model was used to classify financial news into:
 
-### BERT
-Used for sentiment classification of financial news.
+- Positive
+- Neutral
+- Negative
 
-### Prophet
-Used for forecasting stock prices and identifying market trends.
+The model was integrated with real-time financial news retrieval to analyze current news related to specific companies and stocks.
+
+### 3. Stock Price Forecasting
+
+The project uses the Prophet forecasting model to analyze historical stock data and generate price forecasts and trend information.
+
+## 📊 Key Results
+
+| Component | Result |
+|---|---|
+| Stock Forecasting | MAPE: 4.16% |
+| News Sentiment Analysis | ~89% validation accuracy |
+| Investment Recommendation | 80% accuracy |
+| Investment Recommendation | Weighted F1: 0.733 |
+
+## 🚀 Other Project Features
+
+### Stock Analysis
+Uses financial market data obtained through APIs for stock analysis and visualization.
+
+### Gold Analysis
+Provides analysis and visualization of gold price data.
+
+### Financial Planning
+Provides investment insights based on user financial requirements and goals.
+
+### AI Chatbot
+A Gemini-powered chatbot provides an interactive interface for financial queries and assistance.
+
+### Interactive Visualization
+Dash and Plotly are used to present financial data, trends, and analysis.
 
 ## 🛠️ Tech Stack
 
-**Programming:**  
-Python
+**Programming**
+- Python
 
-**Machine Learning & NLP:**  
-Scikit-learn, BERT, Prophet
+**Machine Learning & NLP**
+- Scikit-learn
+- BERT
+- Prophet
 
-**Data Analysis:**  
-Pandas, NumPy
+**Data Analysis**
+- Pandas
+- NumPy
 
-**Visualization:**  
-Plotly, Dash
+**Visualization**
+- Plotly
+- Dash
 
-**Backend:**  
-Flask
+**Backend**
+- Flask
 
-**APIs:**  
-Yahoo Finance API, News API, Gemini API
-
-## 👥 Team
-
-This project was developed as a **final-year academic project** by a team of 3 members over a period of 3 months.
+**APIs**
+- Yahoo Finance API
+- News API
+- Gemini API
 
 ## 👩‍💻 My Contributions
 
-My primary contributions included:
+As part of the 3-member team, my primary contributions included:
 
-- Developing the Decision Tree-based investment recommendation system.
-- Researching and creating the investment recommendation dataset.
-- Developing and fine-tuning the BERT-based financial news sentiment analysis model.
-- Integrating real-time financial news data with the sentiment analysis system.
-- Contributing to overall project implementation and documentation.
-- Contributing to the research paper.
+- Developed the Decision Tree-based investment recommendation system.
+- Researched and created the investment recommendation dataset.
+- Developed and fine-tuned the BERT-based financial news sentiment analysis model.
+- Integrated real-time financial news data with the sentiment analysis module.
+- Contributed to overall project implementation and documentation.
+- Contributed to the research paper.
+
+## 👥 Project Information
+
+**Type:** Final-Year Academic Project  
+**Duration:** 3 months  
+**Team Size:** 3 members
 
 ## 📄 Publication
 
-This project resulted in a research paper published through **IEEE**.
+The project resulted in a research paper that was published through IEEE.
